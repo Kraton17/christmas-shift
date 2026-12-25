@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Christmas Shift</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="description" content="A one minute film starring everyone at Howard Gardens. Yes, you're in it.">
+<meta property="og:title" content="The Christmas Shift">
+<meta property="og:description" content="A one minute film starring everyone at Howard Gardens. Yes, you're in it.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://kraton17.github.io/christmas-shift/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071024">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<script src="hls.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Caveat:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#071024;--blue:#0b3d91;--red:#e1251b;--gold:#ffc83d;--white:#fbf8f1;--dim:#b4c0d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--white);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.04;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:push 24s ease-out both}
+@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#07102499,#07102440 55%,#071024 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#intro{position:relative;z-index:2;text-align:center;padding:24px 18px 9vh}
+#intro .k{font:700 clamp(24px,3vw,34px)/1.2 Caveat,cursive;color:var(--gold);margin:0}
+#intro h1{font-size:clamp(50px,10vw,132px);letter-spacing:-.02em;margin:8px 0 14px;text-shadow:0 8px 50px #000}
+#intro .s{max-width:480px;margin:0 auto 28px;font-size:18px;text-shadow:0 2px 12px #000}
+.go{background:var(--red);color:#fff;border:0;border-radius:999px;padding:17px 34px 17px 28px;font-weight:800;font-size:19px;box-shadow:0 14px 40px #e1251b88;display:inline-flex;gap:12px;align-items:center;transition:transform .2s}
+.go:hover{transform:scale(1.04)}
+.go svg{width:20px;height:20px;fill:#fff}
+#intro .t{display:block;margin-top:14px;font-size:14px;color:var(--dim)}
+#screen{position:relative;z-index:3;display:none;width:100%;justify-items:center;gap:16px}
+#hero.on #screen{display:grid}
+#hero.on #intro{display:none}
+#hero.on #bg{filter:blur(28px) brightness(.35)}
+#vid{display:block;width:min(100vw,calc(94vh*16/9));width:min(100vw,calc(94svh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 30px 120px #000}
+#ctl{display:none;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+#ctl button{border:1px solid #ffffff55;background:#071024b0;border-radius:999px;min-height:46px;padding:10px 20px}
+@media(orientation:portrait){#hero.on #ctl{display:flex}}
+#done{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;background:#071024cc;z-index:2;text-align:center;padding:12px}
+#done.on{display:grid}
+#done h2{font-size:clamp(26px,5vw,60px)}
+#done .r{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#done button{border-radius:999px;min-height:46px;padding:11px 22px;border:1px solid #ffffff66;background:transparent;font-weight:600}
+#done .p{background:var(--red);border-color:var(--red)}
+</style>
+<section id="hero">
+ <img id="bg" src="poster.jpg" alt="Fireworks over Cardiff at night">
+ <canvas id="snow" aria-hidden="true"></canvas>
+ <div id="intro">
+  <p class="k">Cardiff. Christmas Eve. Four minutes to closing.</p>
+  <h1>The Christmas Shift</h1>
+  <p class="s">A one minute film starring everyone at Howard Gardens. Yes, you're in it.</p>
+  <button class="go" id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>Play the film</button>
+  <span class="t">Turn your sound on</span>
+ </div>
+ <div id="screen">
+  <div style="position:relative">
+   <video id="vid" playsinline preload="metadata" poster="poster.jpg" controls></video>
+   <div id="done"><h2>There's a card for you</h2><div class="r"><button class="p" id="tocards">Open the cards</button><button id="replay">Watch again</button></div></div>
+  </div>
+  <div id="ctl"><button id="fs">Watch it full screen</button></div>
+ </div>
+</section>
+
+<style>
+#crew{background:var(--blue);padding:clamp(56px,9vw,120px) 18px}
+#crew header{max-width:1200px;margin:0 auto 34px}
+#crew h2{font-size:clamp(38px,6vw,76px)}
+#crew p{font-size:18px;margin:10px 0 0;color:#dfe8fb}
+#grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+@media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+#grid button{position:relative;padding:0;border:0;background:#082c69;aspect-ratio:4/5;overflow:hidden;text-align:left;border-radius:6px}
+#grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#grid button:hover img{transform:scale(1.06)}
+#grid span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(#061c4500,#061c45f2);font:900 clamp(22px,2.6vw,30px)/1.1 Fraunces,serif}
+#grid small{display:block;font:600 13px/1.4 Inter,sans-serif;color:#dfe8fb}
+#grid .seen::after{content:"Opened";position:absolute;top:10px;right:10px;background:var(--gold);color:#1a1300;font:800 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:99px}
+dialog{border:0;padding:0;background:var(--white);color:#13151a;width:min(460px,calc(100vw - 28px));max-height:94vh;overflow:auto;box-shadow:0 30px 100px #000}
+dialog::backdrop{background:#050c1cd9}
+dialog[open]{animation:pin .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pin{from{transform:translateY(60px) rotate(5deg) scale(.85);opacity:0}}
+#pics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--red);border-bottom:8px solid var(--red)}
+#pics img{width:100%;height:100%;max-height:42vh;aspect-ratio:1;object-fit:cover;object-position:50% 22%;display:block}
+#in{padding:18px 24px 26px}
+#in h3{font-size:38px;color:var(--blue)}
+#in .ro{font-weight:600;font-size:14px;color:#c41a11}
+#dn{outline:0}
+#in p{font:600 25px/1.28 Caveat,cursive;margin:12px 0 18px}
+#in button{background:var(--blue);color:#fff;border:0;border-radius:99px;padding:12px 24px;font-weight:600;min-height:46px}
+</style>
+<section id="crew">
+ <header><h2>Thirteen people, thirteen cards</h2><p>Find yourself and open yours.</p></header>
+ <div id="grid"></div>
+</section>
+<dialog id="dlg" aria-labelledby="dn"><div id="pics"></div><div id="in"><h3 id="dn"></h3><div class="ro" id="dr"></div><p id="dt"></p><button id="dc">Back to everyone</button></div></dialog>
+
+<style>
+#letter{padding:12vh 18px;background:var(--night)}
+#lights{width:100%;max-width:1200px;display:block;margin:0 auto 7vh;overflow:visible}
+.card{max-width:660px;margin:0 auto;background:var(--white);color:#13151a;padding:clamp(34px,6vw,64px) clamp(24px,6vw,64px);box-shadow:0 40px 90px -30px #000;transform:rotate(-1.2deg);position:relative}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 30px,var(--blue) 30px 60px)}
+.dear{font:700 clamp(28px,3vw,36px)/1.15 Caveat,cursive;color:#c41a11}
+.body{font:600 clamp(24px,2.4vw,28px)/1.38 Caveat,cursive;margin:14px 0 22px}
+.sig{font:700 58px Caveat,cursive;color:var(--blue);display:inline-block;transform:rotate(-4deg);clip-path:inset(-10% 100% -10% 0);transition:clip-path 2s .3s;padding-right:10px}
+.card.in .sig{clip-path:inset(-10% 0 -10% 0)}
+.yy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#yeah{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:17px}
+#yc{font:700 23px Caveat,cursive;color:#5b6575}
+.fly{position:fixed;z-index:90;pointer-events:none;font:900 clamp(22px,3vw,36px) Fraunces,serif;color:var(--gold);-webkit-text-stroke:1px #0b3d91;animation:fly 1.8s ease-out forwards;white-space:nowrap}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ps{margin-top:22px;font-size:14px;color:#5b6575}
+footer{color:#a9b6cf;text-align:center;font-size:13px;padding:0 18px 48px}
+footer a{color:inherit}
+</style>
+<section id="letter">
+ <svg id="lights" viewBox="0 0 1200 170" aria-hidden="true"><path id="lw" fill="none" stroke="#ffffff66" stroke-width="2"/><g id="lb"></g></svg>
+ <div class="card" id="card">
+  <div class="dear">Dear Lena, Kerrie, Chamith, Saif, Elliot, Sarthak, Sahista, India, Swarnali, DJ, Omar, Deep and Ali,</div>
+  <div class="body">I only joined Howard Gardens in September, after Penarth, and I honestly didn't expect a shop on Newport Road Lane to feel this much like home. Thank you for the patience, the laughs on the slow nights and the teamwork on the mad ones. Whatever next year brings, I'm really glad I got to spend this Christmas on shift with you lot. Now, are we having happy days or what? Same again next year, yeah?</div>
+  <div class="sig">Nishad</div>
+  <div class="yy"><button id="yeah">Yeah yeah, yeah yeah</button><span id="yc"></span></div>
+  <div class="ps">P.S. That really is Cardiff in the film: 16,000 real buildings, one roof at a time. If your 3D double got your hair wrong, blame the computer.</div>
+  <div class="ps">P.P.S. Lena, I made a whole film. That's got to be worth at least one extra shift. Yeah yeah?</div>
+ </div>
+</section>
+<footer>Made with love for the Howard Gardens crew, Christmas 2026. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const CREW=[
+ {"id": "lena", "n": "Lena", "role": "Store manager", "note": "Lena, I can't even read the words \"happy days\" without hearing your voice. I reckon I got about ten per cent of your energy into this film. The rest wouldn't fit. But here's what I really want to say. You set the mood in that shop, and the whole shift gets lighter when you walk in. I came through those doors in September as the new guy, and you never once made me feel like one. I hope somebody looks after you this Christmas, the way you look after us. P.S. Completely unrelated to all the lovely things I just said: got any extra shifts going?"},
+ {"id": "saif", "n": "Saif", "role": "Shift leader", "note": "Saif, cold out, ain't it? Busy in here, ain't it? Nearly ten, ain't it? I've been here since September and now I'm finishing my own sentences like that. I'm blaming you, ain't I. But let me say one thing properly. You make a hard shift feel calmer just by being on it, and you never make anyone feel small for asking. When you're new somewhere, that means more than you'd think. I'm really glad I got to know you this year. Good film though, ain't it?"},
+ {"id": "sahista", "n": "Sahista", "role": "Colleague", "note": "Sahista, you're the person I'd normally send this to and ask, \"Be honest, is this a bit much?\" Which is awkward, because you're in it. A few lines won't cover it, so I'll keep it simple. You're one of the people who made Cardiff feel less far from home. Thank you for listening, for laughing, and for being there on the ordinary days as well as the big ones. I'm really, really glad you're my friend."},
+ {"id": "india", "n": "India", "role": "Colleague", "note": "India, I can already hear myself telling people back home, \"I made a Christmas film in Cardiff and India's in it.\" \"Which part?\" \"The bit with the milk.\" I know. It's awful. But I love that I can show them who I spend my evenings with over here. You're kind without making a thing of it, and I hope you know people notice. I do."},
+ {"id": "elliot", "n": "Elliot", "role": "Shift leader", "note": "Elliot, in the film all you want is one perfectly faced-up aisle, and even there I couldn't promise you it would last. You've got everyone needing you at once, and you still find time to be sound with people. Thank you for the patience, and for treating me like part of the team from the start. I hope somebody surprises you this Christmas with something you didn't have to organise yourself."},
+ {"id": "sarthak", "n": "Sarthak", "role": "Colleague", "note": "Sarthak, I like to think there are two hot cups of chai in that box you're carrying. Terrible way to transport tea, I know. Being far from home at this time of year is a strange feeling for me, and having people like you around makes it a lot less strange. Let's sit down one evening and have a proper chat when neither of us is on shift. First chai's on me."},
+ {"id": "swarnali", "n": "Swarnali", "role": "Colleague", "note": "Swarnali, I reckon I could mute your bit of the film and we'd both still hear the beep at exactly the right moment. It's such a silly little thing to have in common, but it makes me feel like I belong here. When I moved stores I had no idea who I'd end up working with. You were one of the people who made that easy. Thank you for the warmth you bring in with you."},
+ {"id": "omar", "n": "Omar", "role": "Colleague", "note": "Omar, Ali says \"self machineries, please\" and the film cuts straight to you. Sorry, mate, I've basically volunteered you in front of the entire shop. The truth is, if you're on shift, I know it's going to be alright. I don't think I've ever told you that, so I'm telling you now. And if that call comes through today, stay where you are. I'll get it."},
+ {"id": "dj", "n": "DJ", "role": "Colleague", "note": "DJ, if we were all allowed one song each for the last hour of a Christmas shift, what would yours be? I'd love to be somewhere years from now, hear it come on and go, \"That's DJ's one.\" Some shifts go slowly, and then you're on and suddenly it's closing time. Thank you for the good energy, especially on the days I came in with none of my own."},
+ {"id": "chamith", "n": "Chamith", "role": "Shift leader", "note": "Chamith, I owe you an apology. I could have given you a sleigh and eight reindeer, and I gave you a cage. But I like that I can pause the film there and say, \"That's our shift leader, getting stuck in with us.\" You carry a lot and you rarely make a fuss about it, so let me make one for you. I see how hard you work. Thank you. I hope the only thing you're in charge of today is the remote."},
+ {"id": "kerrie", "n": "Kerrie", "role": "Shift leader", "note": "Kerrie, I'd like to add one very important job to that clipboard. Sit down and eat your Christmas dinner while it's still hot. If anyone needs a decision made halfway through the roast potatoes, they can ask me. Thank you for every question you answered when I was new, and for never sighing at the ones I asked twice. I hope today you feel as appreciated as you are."},
+ {"id": "ali", "n": "Ali", "role": "Security, and the voice in everyone's headset", "note": "Ali, we fly over the whole of Cardiff in this film, and I still think the best bit is two words on a headset. \"Self bless.\" I hear it on my days off. But behind the jokes, you stand at that door for hours and keep every one of us safe. You're the first face people see when they walk in, and I'm glad it's yours. We all love you. The shop wouldn't be the shop without you."},
+ {"id": "deep", "n": "Deep", "role": "Colleague", "note": "Deep, you're the last person we see before the clock hits ten, which technically makes yours the face everybody's been waiting for all evening. Funny how I can be that keen to go home and still be really glad I got to spend the evening with you. It's easy to forget to tell people they matter when you only ever talk between jobs. So here it is, properly. You do."}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vid=$('#vid'),hero=$('#hero'),done=$('#done');
+/* streamed in two second pieces, one full HD quality for every screen */
+if(window.Hls&&Hls.isSupported()){let h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,startLevel:0});h.loadSource('film.m3u8');h.attachMedia(vid);h.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;d.type===Hls.ErrorTypes.NETWORK_ERROR?setTimeout(()=>h.startLoad(),1500):h.recoverMediaError()})}
+else vid.src='film.m3u8';
+
+/* sound: only after a tap */
+let ac;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+const bell=(f,at=0,v=.09)=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime+at;for(const [r,g,d] of [[1,v,1.4],[2.76,v/4,.5]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*r;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}};
+
+/* the film */
+const start=()=>{wake();hero.classList.add('on');done.classList.remove('on');vid.currentTime=0;vid.play().catch(()=>{});scrollTo({top:0})};
+$('#play').onclick=start;$('#replay').onclick=start;
+const leaveFs=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else if(vid.webkitDisplayingFullscreen)vid.webkitExitFullscreen()}catch(e){}};
+vid.onended=()=>{leaveFs();done.classList.add('on')};
+vid.onplay=()=>done.classList.remove('on');
+$('#tocards').onclick=()=>$('#crew').scrollIntoView({behavior:reduce?'auto':'smooth'});
+$('#fs').onclick=()=>{if(vid.requestFullscreen)vid.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{});else vid.webkitEnterFullscreen?.()};
+
+/* snow on the opening screen, stopped as soon as the film starts */
+const cv=$('#snow'),g=cv.getContext('2d');let fl=[];
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.min(130,cv.clientWidth/8)},()=>({x:Math.random()*cv.clientWidth,y:Math.random()*cv.clientHeight,r:Math.random()*2.2+.6,p:Math.random()*6}))};
+let then=0;
+const snow=t=>{if(hero.classList.contains('on')){g.clearRect(0,0,cv.width,cv.height);return}
+ const dt=Math.min(50,t-then)/16;then=t;
+ if(scrollY<innerHeight){g.clearRect(0,0,cv.clientWidth,cv.clientHeight);g.fillStyle='#fff';for(const f of fl){f.y+=f.r*.55*dt;f.x+=Math.sin(t/1400+f.p)*.35*dt;if(f.y>cv.clientHeight+4){f.y=-4;f.x=Math.random()*cv.clientWidth}g.globalAlpha=.25+f.r*.25;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}}
+ if(!reduce)requestAnimationFrame(snow)};
+fit();addEventListener('resize',fit);requestAnimationFrame(snow);
+
+/* the cards */
+$('#grid').innerHTML=CREW.map(c=>`<button data-id="${c.id}"><img loading="lazy" src="${c.id}.jpg" alt=""><span>${c.n}<small>${c.role}</small></span></button>`).join('');
+const dlg=$('#dlg');
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CREW.find(x=>x.id===b.dataset.id);
+ vid.pause();wake();setTimeout(()=>{bell(1047);bell(1319,.12)},60);b.classList.add('seen');
+ $('#pics').innerHTML=(c.photo?`<img src="${c.id}-photo.jpg" alt="Photo of ${c.n}">`:'')+`<img src="${c.id}.jpg" alt="${c.n} in the film">`;
+ $('#dn').textContent=c.n;$('#dr').textContent=c.role;$('#dt').textContent=c.note;dlg.showModal();$('#dn').tabIndex=-1;$('#dn').focus({preventScroll:true});dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0})};
+$('#dc').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* a light each and the letter */
+const lp=CREW.map((c,i)=>{const t=(i+.5)/CREW.length;return [t*1200,30+Math.sin(t*Math.PI)*70+Math.sin(t*Math.PI*13)*8]});
+$('#lw').setAttribute('d','M0 20 '+lp.map(([x,y])=>`L${x} ${y}`).join(' ')+' L1200 20');
+$('#lb').innerHTML=lp.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><line y2="8" stroke="#ffffff66"/><ellipse class="lbul" cy="22" rx="10" ry="15" fill="#2a3550"/><text y="66" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="25" fill="#dfe6f3">${CREW[i].n}</text></g>`).join('');
+let lit=false;
+const seeLights=new IntersectionObserver(es=>{if(!es[0].isIntersecting||lit)return;lit=true;const quiet=!vid.paused;
+ document.querySelectorAll('.lbul').forEach((b,i)=>setTimeout(()=>{const c=['#ffc83d','#ff6b5a','#7ee0a6','#fff1b8'][i%4];b.setAttribute('fill',c);b.style.filter=`drop-shadow(0 0 10px ${c})`;if(!quiet)bell([523,587,659,698,784,880,988,1047,1175,1319,1397,1568,1760][i],0,.06)},i*160))},{threshold:.25});
+seeLights.observe($('#lights'));
+const seeSig=new IntersectionObserver(es=>{if(es[0].isIntersecting)$('#card').classList.add('in')},{threshold:.6});
+seeSig.observe($('.yy'));
+let yeahs=0;
+$('#yeah').onclick=e=>{wake();yeahs++;$('#yc').textContent=yeahs<2?"(that's the spirit)":`(${yeahs} yeahs. Lena would be proud.)`;setTimeout(()=>[784,988,1175].forEach((n,i)=>bell(n,i*.09)),40);
+ const r=e.currentTarget.getBoundingClientRect();for(let i=0;i<(reduce?0:9);i++){const s=document.createElement('span');s.className='fly';s.textContent=i%3?'yeah yeah':'happy days!';s.style.left=r.left+30+'px';s.style.top=r.top+'px';s.style.setProperty('--dx',Math.random()*560-280+'px');s.style.setProperty('--dy',-Math.random()*360-80+'px');s.style.setProperty('--r',Math.random()*40-20+'deg');document.body.append(s);setTimeout(()=>s.remove(),1900)}};
+}
+</script>
+</body>
+</html>
